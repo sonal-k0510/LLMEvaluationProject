@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────────────────
+# Sonal — LLM Evaluation Portfolio 
+# Stack: Python 3.11+, DeepEval, RAGAS, GitHub Actions
+# Goal: Build a public eval pipeline to test the quality of AI/LLM
+# ─────────────────────────────────────────────────────────
+
+## Who I am
+I am a Senior QA Engineer with 11+ years of experience in enterprise
+test automation (Selenium, TestNG, Maven, Jenkins, AWS).
+I am new to LLM evaluation but strong in test design, assertions,
+regression strategy, and CI/CD integration.
+Treat me as an experienced engineer learning a new domain —
+don't over-explain basics, but do explain LLM-specific concepts.
+
+## Project context
+This is a portfolio project. Code must be:
+- Immediately runnable (no pseudocode, no placeholder logic)
+- Clean enough for a Staff QE interviewer to read on GitHub
+- Well-commented, explaining WHY not just what
+
+## Language & libraries
+- Python 3.11+
+- DeepEval for test case structure and metric assertions
+- RAGAS for RAG pipeline evaluation (context precision, recall)
+- pytest as the test runner
+- No LangChain unless explicitly asked — keep dependencies minimal
+
+## Domain
+All simulated data should use a streaming platform context such as considering data from Disney+, Netflix, Prime video etc. 
+- Available content of TV shows, movies
+- Available live streaming with timings 
+- Themes and categories
+- Sentiment
+
+
+## Test structure rules
+- Every test must have: test case name, input_prompt,
+  actual_output, retrieval_context, expected_output
+- Every metric must have an explicit threshold assertion
+  (never assert without a score threshold)
+- Default thresholds: faithfulness >= 0.7,
+  answer_relevancy >= 0.8, context_precision >= 0.75
+- Always use @pytest.mark to tag tests by metric type
+
+## File and folder structure
+tests/
+  llm_evals/
+    test_basic_metrics.py
+    test_custom_cases.py
+data/
+  sample_dataset.json
+  variance_log.txt
+.github/
+  workflows/
+    eval_ci.yml
+
+## What to avoid
+- No hardcoded API keys or secrets anywhere
+- No placeholder comments like "add logic here"
+- No deprecated DeepEval or RAGAS APIs
+- Don't generate overly abstract classes — keep it flat and readable
+- Never skip assertions — every test must assert something
+
+## CI/CD
+- GitHub Actions, ubuntu-latest runner
+- Always include workflow_dispatch for manual triggers
+- Fail the build if any metric drops below its threshold
+- Store variance logs as GitHub Actions artifacts

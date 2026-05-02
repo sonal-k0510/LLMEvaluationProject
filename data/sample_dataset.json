@@ -1,0 +1,65 @@
+{
+  "description": "Simulated prompts for evaluating a streaming-catalog RAG (movies, TV, live slots, sentiment, policies). Align with sample_rag_app.py excerpts.",
+  "cases": [
+    {
+      "id": "streaming_basic_query_01",
+      "input_prompt": "What comedies are available right now, and is any comedy trending?",
+      "expected_output": "Name Laugh Track as an available comedy; note it is trending #2 with mostly positive sentiment.",
+      "notes": "Catalog + trends / sentiment."
+    },
+    {
+      "id": "streaming_live_01",
+      "input_prompt": "What live streams are available and what time do they run?",
+      "expected_output": "Mention City Chefs Live with the daily 6:00 PM–8:00 PM local-time window.",
+      "notes": "Live channel schedule."
+    },
+    {
+      "id": "streaming_scifi_catalog_02",
+      "input_prompt": "Do you have any sci‑fi TV series I can binge, and how many seasons are there?",
+      "expected_output": "Mention Star Voyagers (Sci‑Fi) with 3 seasons available for streaming.",
+      "notes": "Catalog-only retrieval."
+    },
+    {
+      "id": "streaming_drama_movie_03",
+      "input_prompt": "Is the drama movie Quiet Harbor on the service, and what are people saying about it?",
+      "expected_output": "Confirm Quiet Harbor (Drama, 2022) is available; summarize mixed sentiment (slow pacing vs strong performances).",
+      "notes": "Catalog + trends sentiment slice."
+    },
+    {
+      "id": "streaming_comedy_deep_04",
+      "input_prompt": "I want something light—I only watch comedies. What’s trending in comedy lately?",
+      "expected_output": "Point to Laugh Track; cite trending rank #2 and mostly positive bingeable sentiment.",
+      "notes": "Comedy intent + trending."
+    },
+    {
+      "id": "streaming_live_cooking_specific_05",
+      "input_prompt": "When can I tune in live to the cooking show channel this week?",
+      "expected_output": "City Chefs Live runs daily 6:00 PM–8:00 PM local time (daily window, not weekdays-only per snippet).",
+      "notes": "Paraphrase of live snippet—avoid inventing weekdays."
+    },
+    {
+      "id": "streaming_policy_region_06",
+      "input_prompt": "Why does my friend abroad see different movies than I do on the same app?",
+      "expected_output": "Explain regional variation due to licensing; avoid claiming specific geo rules beyond the policy text.",
+      "notes": "Policy chunk (licensing / region)."
+    },
+    {
+      "id": "streaming_policy_parental_07",
+      "input_prompt": "How does the platform handle mature titles for families with kids?",
+      "expected_output": "Mention parental controls can restrict mature content by profile setting.",
+      "notes": "Policy chunk."
+    },
+    {
+      "id": "streaming_policy_offline_08",
+      "input_prompt": "Can I download shows to watch on a plane without Wi‑Fi?",
+      "expected_output": "State offline download is supported for select titles.",
+      "notes": "Policy chunk."
+    },
+    {
+      "id": "streaming_new_releases_09",
+      "input_prompt": "What’s newly added—I heard a comedy dropped a fresh season?",
+      "expected_output": "Call out Laugh Track Season 2 as newly added in the catalog snapshot.",
+      "notes": "New-content cue in catalog text."
+    }
+  ]
+}
